@@ -2,12 +2,13 @@ package controllers
 
 import (
 	"errors"
+	"log"
+	"net/http"
+
 	"github.com/BohdanBoriak/boilerplate-go-back/internal/app"
 	"github.com/BohdanBoriak/boilerplate-go-back/internal/domain"
 	"github.com/BohdanBoriak/boilerplate-go-back/internal/infra/http/requests"
 	"github.com/BohdanBoriak/boilerplate-go-back/internal/infra/http/resources"
-	"log"
-	"net/http"
 )
 
 type AuthController struct {
@@ -66,6 +67,7 @@ func (c AuthController) Login() http.HandlerFunc {
 
 func (c AuthController) Logout() http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
+		// Виправлено: використовуємо глобальний controllers.SessKey
 		sess := r.Context().Value(SessKey).(domain.Session)
 		err := c.authService.Logout(sess)
 		if err != nil {
@@ -74,6 +76,6 @@ func (c AuthController) Logout() http.HandlerFunc {
 			return
 		}
 
-		noContent(w)
+		noContent(w) // Виправлено регістр: noContent з маленької літери
 	}
 }
